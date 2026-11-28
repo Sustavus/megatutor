@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1 class="mb-3">Blocked Users</h1>
+  {% if users %}
+    <div class="list-group">
+      {% for u in users %}
+      <div class="list-group-item d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+          <img src="{{ u.avatar(40) }}" class="rounded-circle me-3" alt="">
+          <a href="{{ url_for('user', username=u.username) }}" class="fw-semibold text-decoration-none">
+            {{ u.username }}
+          </a>
+        </div>
+        <form action="{{ url_for('unblock_user', username=u.username) }}" method="post">
+          {{ form.hidden_tag() }}
+          {{ form.submit(value='Unblock', class='btn btn-sm btn-warning') }}
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted">You have not blocked any users.</p>
+  {% endif %}
+{% endblock %}

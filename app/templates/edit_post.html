@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% import "bootstrap_wtf.html" as wtf %}
+
+{% block content %}
+  <h1>Edit Post</h1>
+  <div class="card">
+    <div class="card-body">
+      {{ wtf.quick_form(form) }}
+      <a href="{{ url_for('index') }}" class="btn btn-link px-0">Cancel</a>
+    </div>
+  </div>
+{% endblock %}

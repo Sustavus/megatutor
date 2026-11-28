@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% import "bootstrap_wtf.html" as wtf %}
+
+{% block content %}
+  <h1>Repost</h1>
+  <div class="card mb-3 bg-body-tertiary">
+    <div class="card-body">
+      <div class="d-flex align-items-center mb-2">
+        <img src="{{ target.author.avatar(32) }}" class="rounded-circle me-2" alt="">
+        <strong>{{ target.author.username }}</strong>
+        <span class="text-muted small ms-2">{{ moment(target.timestamp).fromNow() }}</span>
+      </div>
+      <p class="mb-0">{{ target.body }}</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      {{ wtf.quick_form(form) }}
+      <a href="{{ url_for('index') }}" class="btn btn-link px-0">Cancel</a>
+    </div>
+  </div>
+{% endblock %}
